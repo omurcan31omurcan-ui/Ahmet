@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Benimle Çıkar Mısın?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 50px;
+    }
+    h1 {
+      color: red;
+    }
+    button {
+      font-size: 18px;
+      padding: 10px 25px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    #yes {
+      background: #28a745;
+      color: white;
+      transform-origin: center;
+    }
+    #no {
+      background: #dc3545;
+      color: white;
+    }
+    img {
+      margin-top: 20px;
+      width: 200px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Benimle Çıkar Mısın?</h1>
+  <button id="yes">EVET</button>
+  <button id="no">HAYIR</button>
+  <br>
+  <img src="https://i.ibb.co/SsxvS4j/cute-cat.png" alt="Kawaii">
+
+  <script>
+    const yesBtn = document.getElementById("yes");
+    const noBtn = document.getElementById("no");
+
+    let yesScale = 1; // başlangıç boyutu
+
+    yesBtn.addEventListener("click", () => {
+      alert("Yaşasın! ❤️");
+    });
+
+    noBtn.addEventListener("click", () => {
+      yesScale += 0.3; // her hayırda büyüt
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      // çok büyürse ekranı kaplasın
+      if (yesScale >= 5) {
+        yesBtn.style.position = "fixed";
+        yesBtn.style.top = "0";
+        yesBtn.style.left = "0";
+        yesBtn.style.width = "100%";
+        yesBtn.style.height = "100%";
+        yesBtn.style.fontSize = "60px";
+        yesBtn.innerText = "EVET ❤️";
+        noBtn.style.display = "none";
+
+        setTimeout(() => {
+          alert("Artık kabul ettin! 🎉");
+        }, 500);
+      }
+    });
+  </script>
+</body>
+</html>
